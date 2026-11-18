@@ -85,6 +85,9 @@ so a payer may call it to show a price before the user commits.
   the outgoing chain's millisatoshis.
 - `open`: false when the bridge would refuse every quote in this direction, with
   `refusal_code` and `refusal` saying why (codes in §3).
+  `open: true` says nothing about a particular destination: whether the bridge
+  can reach an invoice's payee is checked only when that invoice is quoted, and
+  a quote can still be refused with `no_route` or `no_liquidity`.
 
 **The estimate** for an invoice of `out` msat is exactly what a quote will
 charge if nothing moves in between:
@@ -201,6 +204,7 @@ A payer branches on the code and may show the sentence.
 | `too_small`, `too_large` | 400 | Outside `min_msat`..`max_msat`. |
 | `expires_soon` | 400 | The invoice has too little time left to be paid: under 20 seconds by default. Ask the recipient for a new invoice. |
 | `route_budget` | 400 | The destination's final-hop CLTV leaves no room for a route. |
+| `no_route` | 400 | The bridge's paying node found no route to the destination within its routing fee budget and CLTV limit. Nothing was created. A destination reached only through a long path, such as a private wallet behind its provider's node, can need more CLTV than the bridge allows. Try another bridge; the same invoice may quote later, when the chains' pace allows a larger CLTV limit or the node's channels change. |
 | `self_payment` | 400 | The invoice is payable to the bridge's own node. |
 | `no_liquidity` | 400 | Not enough left on the paying side right now. |
 | `price_unavailable` | 400 | No usable price, or the operator's rate is older than the bridge allows. |
