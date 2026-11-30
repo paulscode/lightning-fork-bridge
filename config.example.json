@@ -51,20 +51,20 @@
   },
   "rateSources": [
     {
-      "name": "neoxa-btcb2-btc",
-      "venue": "neoxa.exchange",
-      "url": "https://neoxa.exchange/api/exchange/ticker/BTCB2_BTC",
-      "field": "ticker.lastPrice",
-      "timeField": "ticker.computedAt"
+      "name": "nonkyc-btcb2-btc",
+      "venue": "nonkyc.io",
+      "url": "https://api.nonkyc.io/api/v2/market/getbysymbol/BTCB2_BTC",
+      "field": "lastPrice",
+      "maxUnchanged": 3600000000000
     }
   ],
   "crossCheck": {
-    "name": "nonkyc-btcb2-usdt",
+    "name": "coincodex-xbt-usd",
     "incomingUSD": {
-      "name": "nonkyc-btcb2-usdt-last",
-      "venue": "nonkyc.io",
-      "url": "https://api.nonkyc.io/api/v2/market/getbysymbol/BTCB2_USDT",
-      "field": "lastPrice",
+      "name": "coincodex-xbt-usd-last",
+      "venue": "coincodex.com",
+      "url": "https://coincodex.com/api/coincodex/get_coin/BTCB21",
+      "field": "last_price_usd",
       "maxUnchanged": 3600000000000
     },
     "outgoingUSD": {
