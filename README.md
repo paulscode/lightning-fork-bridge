@@ -116,19 +116,23 @@ that decides what a swap costs or how long it may take, and unknown keys are an
 error rather than ignored: a misspelled policy key that is quietly dropped
 leaves the daemon running on a number the operator believes they overrode.
 
-A price is quoted only when readings from two venues answer, fresh, and
-agree. Readings from one venue count once however many there are, since a
-venue's books agreeing with each other say nothing about that venue being
-moved: each rate source's `venue` defaults to its URL's host, and the
-cross-check counts as the venue of the BTCB2 price it reads. Name the venue
-where one venue serves from two hosts. The example reads NonKYC's BTCB2_BTC
-market and, as the cross-check, CoinCodex's dollar price for the coin over
-mempool.space's BTC/USD. Since the Neoxa exchange was breached and closed,
-NonKYC is the only exchange with a BTCB2 book, and CoinCodex's price is worked
-out mostly from NonKYC's own trades, a few minutes late: the pair catches a
-broken or frozen reading better than a market moved on purpose. Keep swaps
-small beside NonKYC's book until a second exchange lists BTCB2. CoinCodex
-lists BTCB2 as BTCB21; its own "BTCB2" is another coin.
+A price is quoted only when readings from two venues answer, fresh, and agree.
+Readings from one venue count once however many there are, since a venue's
+books agreeing with each other say nothing about that venue being moved: each
+rate source's `venue` defaults to its URL's host, and the cross-check counts as
+the venue of the BTCB2 price it reads. Name the venue where one venue serves
+from two hosts. The example reads NonKYC's XBT_BTC market (NonKYC lists BTCB2
+under the ticker XBT) and, as the cross-check, CoinCodex's dollar price for the
+coin over mempool.space's BTC/USD. Since the Neoxa exchange was breached and
+closed, NonKYC is the only exchange with a BTCB2 book, and CoinCodex's price is
+worked out mostly from NonKYC's own trades, a few minutes late: the pair
+catches a broken or frozen reading better than a market moved on purpose. Keep
+swaps small beside NonKYC's book until a second exchange lists BTCB2. CoinCodex
+lists BTCB2 as BTCB21; its own "BTCB2" is another coin. NonKYC listed the coin
+as BTCB2 until 2026-12-01, and its BTCB2_BTC market no longer answers; don't
+point a source at it, since the old ticker may be given to another coin. The
+daemon reads only the configured field, so it can't check which coin a market
+names: check that the market's primaryName is Bitcoin Blake2B before using it.
 
 `-check` loads the configuration, dials both nodes and opens the journal, then
 exits. A configuration error found at deploy time costs a restart; the same

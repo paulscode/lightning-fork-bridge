@@ -51,9 +51,9 @@
   },
   "rateSources": [
     {
-      "name": "nonkyc-btcb2-btc",
+      "name": "nonkyc-xbt-btc",
       "venue": "nonkyc.io",
-      "url": "https://api.nonkyc.io/api/v2/market/getbysymbol/BTCB2_BTC",
+      "url": "https://api.nonkyc.io/api/v2/market/getbysymbol/XBT_BTC",
       "field": "lastPrice",
       "maxUnchanged": 3600000000000
     }
